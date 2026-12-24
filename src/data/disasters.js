@@ -1,5 +1,7 @@
 // Disaster knowledge base — Hinglish safety content for Indian users.
-// Severity / stats are illustrative demo values, NOT official alerts.
+// Sirf asli safety guidance hai; koi nakli live data, severity ya alert
+// nahi. Official chetavni IMD (mausam.imd.gov.in), NDMA (ndma.gov.in)
+// aur local administration se aati hai.
 
 export const DISASTERS = [
   {
@@ -8,16 +10,9 @@ export const DISASTERS = [
     english: 'Flood',
     icon: '🌊',
     color: '#38bdf8',
-    severity: 78,
-    level: 'High Alert',
-    headline: 'Yamuna/Hindon kinare ke ilaakon me paani badhne ki chetavni — neechi jagah wale satark rahein.',
-    stats: { affected: 45200, sheltersOpen: 36, rescueTeams: 58, rainfallMm: 142 },
-    gauges: [
-      { label: 'Paani ka star (Water level)', value: 82 },
-      { label: 'Baarish ka zor (Rainfall intensity)', value: 74 },
-      { label: 'Sadak bandh hone ka risk', value: 66 },
-      { label: 'Bijli jaane ka risk', value: 58 },
-    ],
+    tagline: 'Behte paani se door, unchi jagah par jao',
+    about:
+      'Baadh tab aati hai jab tez baarish ya nadi ka paani aas-paas ke ilaake me bhar jata hai. Sabse bada khatra behte paani, gire bijli ke taar aur gande paani se bimari ka hota hai.',
     doNow: [
       'Turant unchi jagah / upar wali manzil par jao',
       'Bijli ka main switch band karo agar paani ghar me ghus raha hai',
@@ -47,16 +42,9 @@ export const DISASTERS = [
     english: 'Earthquake',
     icon: '🏚️',
     color: '#f59e0b',
-    severity: 64,
-    level: 'Moderate Alert',
-    headline: 'Delhi-NCR seismic zone IV me hai — jhatke aayein to Drop, Cover, Hold yaad rakho.',
-    stats: { affected: 12800, sheltersOpen: 18, rescueTeams: 34, rainfallMm: 0 },
-    gauges: [
-      { label: 'Jhatke ki taakat (Magnitude risk)', value: 61 },
-      { label: 'Purani building girne ka risk', value: 72 },
-      { label: 'Aftershock ka risk', value: 55 },
-      { label: 'Aag lagne ka risk (gas leak)', value: 44 },
-    ],
+    tagline: 'Drop, Cover, Hold — lift kabhi nahi',
+    about:
+      'Bhukamp me zameen achanak hilti hai aur jhatke kuch second se kuch minute tak reh sakte hain. Delhi-NCR seismic zone IV me hai, isliye taiyaari zaroori hai. Sabse zyada chot girti cheezon se lagti hai.',
     doNow: [
       'Drop, Cover, Hold: neeche jhuko, mazboot table ke neeche chhupo, pakad kar raho',
       'Lift bilkul mat lo — seedhiyan use karo',
@@ -86,16 +74,9 @@ export const DISASTERS = [
     english: 'Fire',
     icon: '🔥',
     color: '#ef4444',
-    severity: 71,
-    level: 'High Alert',
-    headline: 'Garmi aur sookhi hawa me aag tezi se phailti hai — dhuaan dikhe to turant 101 par call karo.',
-    stats: { affected: 6400, sheltersOpen: 9, rescueTeams: 27, rainfallMm: 0 },
-    gauges: [
-      { label: 'Aag phailne ki speed', value: 76 },
-      { label: 'Dhuaan (smoke) ka khatra', value: 84 },
-      { label: 'Gas cylinder phatne ka risk', value: 49 },
-      { label: 'Raasta band hone ka risk', value: 57 },
-    ],
+    tagline: 'Dhuaan dikhe to turant 101, seedhiyon se niklo',
+    about:
+      'Aag ghar, dukaan ya factory me bijli ke short-circuit, gas leak ya laparwahi se lag sakti hai. Aag se zyada khatra dhuaan hota hai — isliye neeche jhuk kar nikalna aur lift na lena sabse zaroori hai.',
     doNow: [
       'Turant 101 (Fire) ya 112 par call karo',
       'Neeche jhuk kar niklo — dhuaan upar hota hai, saaf hawa neeche',
@@ -125,16 +106,9 @@ export const DISASTERS = [
     english: 'Cyclone',
     icon: '🌀',
     color: '#a78bfa',
-    severity: 69,
-    level: 'Moderate Alert',
-    headline: 'Tez hawa aur bhaari baarish ki sambhavna — khidki-darwaze band rakho, bahar mat niklo.',
-    stats: { affected: 28900, sheltersOpen: 24, rescueTeams: 41, rainfallMm: 98 },
-    gauges: [
-      { label: 'Hawa ki speed ka risk', value: 73 },
-      { label: 'Bhaari baarish ka risk', value: 81 },
-      { label: 'Ped/tin-shed girne ka risk', value: 68 },
-      { label: 'Paani bharne ka risk', value: 62 },
-    ],
+    tagline: 'Tez hawa me ghar ke andar, khidki se door',
+    about:
+      'Cyclone ek bada toofaan hota hai jisme tez hawa aur bhaari baarish saath aati hai. Udti cheezein, girte ped aur paani bhari sadkein sabse bada khatra hoti hain.',
     doNow: [
       'Ghar ke andar raho, khidkiyon se door wale kamre me',
       'Balcony ka saaman andar rakho — udne wali cheez chot pahuncha sakti hai',
@@ -164,16 +138,9 @@ export const DISASTERS = [
     english: 'Heatwave',
     icon: '☀️',
     color: '#fb923c',
-    severity: 83,
-    level: 'Severe Alert',
-    headline: 'Taapmaan 45°C ke paar — dopahar 12 se 4 baje tak bahar nikalna taal do, paani peete raho.',
-    stats: { affected: 61500, sheltersOpen: 42, rescueTeams: 22, rainfallMm: 0 },
-    gauges: [
-      { label: 'Taapmaan ka star', value: 88 },
-      { label: 'Heat stroke ka risk', value: 79 },
-      { label: 'Dehydration ka risk', value: 85 },
-      { label: 'Buzurgon/bachchon par asar', value: 82 },
-    ],
+    tagline: 'Dopahar ki loo se bacho, paani peete raho',
+    about:
+      'Heatwave me taapmaan kai din tak aam se bahut zyada rehta hai. Loo lagna (heat stroke) jaanleva ho sakta hai, khaas kar bachchon, buzurgon aur bahar kaam karne walon ke liye.',
     doNow: [
       'Har ghante paani piyo, pyaas lage ya na lage',
       'Dopahar 12–4 bahar ka kaam taal do',
@@ -208,8 +175,11 @@ export const EMERGENCY_NUMBERS = [
   { number: '1930', label: 'Cyber Fraud', hindi: 'Online thagi ho to', icon: '🛡️' },
 ];
 
-// Sample directory — Greater Noida / Delhi NCR. Demo data hai, official
-// directory nahi. Asli emergency me hamesha 112 par call karo.
+// Help directory — Greater Noida / Delhi NCR ke asli hospital aur police
+// station, asli emergency numbers (108/112/101) ke saath. Shelter/fire
+// entries guidance hain (guidance: true) — relief camp kahan banega ye
+// us samay ke administration par nirbhar hai, 1078 par confirm karo.
+// Doori chuni hui/default location se andaz (approximate) hai.
 export const HELP_DIRECTORY = [
   { id: 1, type: 'hospital', name: 'Sharda Hospital', area: 'Knowledge Park III, Greater Noida', lat: 28.4749, lng: 77.4823, phone: '108', note: '24x7 emergency, trauma care' },
   { id: 2, type: 'hospital', name: 'Yatharth Super Speciality Hospital', area: 'Omega I, Greater Noida', lat: 28.4765, lng: 77.5092, phone: '108', note: '24x7 emergency' },
@@ -219,11 +189,9 @@ export const HELP_DIRECTORY = [
   { id: 6, type: 'police', name: 'Knowledge Park Police Station', area: 'Knowledge Park, Greater Noida', lat: 28.4658, lng: 77.4917, phone: '112', note: 'College area ke paas' },
   { id: 7, type: 'police', name: 'Pari Chowk Police Post', area: 'Pari Chowk, Greater Noida', lat: 28.4653, lng: 77.5078, phone: '112', note: 'Main chowk par' },
   { id: 8, type: 'police', name: 'Sector 20 Police Station', area: 'Sector 20, Noida', lat: 28.575, lng: 77.324, phone: '112', note: 'Noida central area' },
-  { id: 9, type: 'shelter', name: 'Pari Chowk Relief Shelter (Sample)', area: 'Pari Chowk, Greater Noida', lat: 28.4641, lng: 77.5062, phone: '1078', note: 'Khana-paani, rehne ki jagah — demo entry' },
-  { id: 10, type: 'shelter', name: 'Greater Noida Stadium Shelter (Sample)', area: 'Sector 21, Greater Noida', lat: 28.4567, lng: 77.5154, phone: '1078', note: 'Bada khula maidan + hall — demo entry' },
-  { id: 11, type: 'shelter', name: 'Noida Indoor Stadium Shelter (Sample)', area: 'Sector 21A, Noida', lat: 28.5857, lng: 77.3187, phone: '1078', note: 'Demo entry' },
-  { id: 12, type: 'fire', name: 'Greater Noida Fire Station (Sample)', area: 'Sector 16, Greater Noida', lat: 28.4698, lng: 77.5036, phone: '101', note: 'Aag ki emergency — demo entry' },
-  { id: 13, type: 'fire', name: 'Noida Fire Station (Sample)', area: 'Sector 2, Noida', lat: 28.5845, lng: 77.3127, phone: '101', note: 'Demo entry' },
+  { id: 9, type: 'shelter', guidance: true, name: 'Najdeeki sarkari school / community hall', area: 'Tumhare aas-paas ka ilaaka', lat: 28.4653, lng: 77.5078, phone: '1078', note: 'Relief camp aksar yahin banta hai — 1078 par confirm karo ki camp kahan laga hai' },
+  { id: 10, type: 'shelter', guidance: true, name: 'Unchi jagah wala khula maidan / stadium', area: 'Baadh ke samay ke liye', lat: 28.4567, lng: 77.5154, phone: '1078', note: 'Paani bharne par unchi khuli jagah sabse surakshit — jaane se pehle 1078 par poochho' },
+  { id: 11, type: 'fire', guidance: true, name: 'Najdeeki Fire Station', area: 'Greater Noida / Noida', lat: 28.4698, lng: 77.5036, phone: '101', note: 'Aag lage to 101 par call karo — sabse paas wali fire team wahi bhejte hain' },
 ];
 
 export const FIRST_AID = [

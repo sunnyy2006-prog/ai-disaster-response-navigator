@@ -41,66 +41,6 @@ function distanceKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(s));
 }
 
-function useAnimatedNumber(target, duration = 900) {
-  const [value, setValue] = useState(0);
-  const prev = useRef(0);
-  useEffect(() => {
-    const from = prev.current;
-    const start = performance.now();
-    let raf;
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - (1 - p) ** 3;
-      setValue(Math.round(from + (target - from) * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else prev.current = target;
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, duration]);
-  return value;
-}
-
-function Gauge({ label, value, color }) {
-  const animated = useAnimatedNumber(value);
-  const r = 34;
-  const circumference = Math.PI * r; // half circle
-  const filled = (animated / 100) * circumference;
-  return (
-    <div className="gauge">
-      <svg viewBox="0 0 84 48" className="gauge-svg" aria-hidden="true">
-        <path d="M 8 44 A 34 34 0 0 1 76 44" className="gauge-track" />
-        <path
-          d="M 8 44 A 34 34 0 0 1 76 44"
-          className="gauge-fill"
-          style={{
-            stroke: color,
-            strokeDasharray: `${filled} ${circumference}`,
-          }}
-        />
-      </svg>
-      <div className="gauge-value" style={{ color }}>
-        {animated}%
-      </div>
-      <div className="gauge-label">{label}</div>
-    </div>
-  );
-}
-
-function StatCard({ icon, label, value, suffix = '' }) {
-  const animated = useAnimatedNumber(value);
-  return (
-    <div className="stat-card">
-      <div className="stat-icon">{icon}</div>
-      <div className="stat-value">
-        {animated.toLocaleString('en-IN')}
-        {suffix}
-      </div>
-      <div className="stat-label">{label}</div>
-    </div>
-  );
-}
-
 const TYPE_META = {
   all: { label: 'Sab', icon: '📍' },
   hospital: { label: 'Hospital', icon: '🏥' },
@@ -141,14 +81,13 @@ export default function App() {
   const personalRisk = useMemo(() => {
     const floorFactor = Math.max(0, 30 - risk.floor * 6); // ground floor = zyada risk
     const raw =
-      disaster.severity * 0.45 +
       floorFactor +
-      risk.water * 0.18 +
-      (100 - risk.distance) * 0.12 +
-      risk.family * 0.08 -
-      readiness * 0.22;
+      risk.water * 0.3 +
+      (100 - risk.distance) * 0.22 +
+      risk.family * 0.13 -
+      readiness * 0.25;
     return Math.max(2, Math.min(98, Math.round(raw)));
-  }, [disaster, risk, readiness]);
+  }, [risk, readiness]);
 
   // Help directory + geolocation
   const [helpFilter, setHelpFilter] = useState('all');
@@ -206,6 +145,16 @@ export default function App() {
   const kitDone = KIT_ITEMS.filter((k) => kit[k.id]);
   const kitWeight = kitDone.reduce((sum, k) => sum + k.weight, 0);
   const kitPct = Math.round((kitDone.length / KIT_ITEMS.length) * 100);
+
+  // Dashboard ke asli number — sab tumhari apni taiyaari/location se
+  const preparedness = Math.round((readiness + kitPct) / 2);
+  const nearestHelp = useMemo(
+    () =>
+      HELP_DIRECTORY.filter((h) => !h.guidance)
+        .map((h) => ({ ...h, dist: distanceKm(location, h) }))
+        .sort((a, b) => a.dist - b.dist)[0],
+    [location],
+  );
 
   // AI assistant chat
   const [messages, setMessages] = useState([
@@ -280,9 +229,7 @@ export default function App() {
 
       <header className="hero">
         <div className="hero-left">
-          <div className="hero-badge">
-            <span className="live-dot" /> LIVE GUIDANCE
-          </div>
+          <div className="hero-badge">🛟 SAFETY GUIDE — HINGLISH ME</div>
           <h1>
             AI Disaster Response <span className="hero-accent">Navigator</span>
           </h1>
@@ -315,18 +262,25 @@ export default function App() {
           <span className="alert-icon">{disaster.icon}</span>
           <div>
             <div className="alert-level" style={{ color: disaster.color }}>
-              {disaster.level} · {disaster.name} ({disaster.english})
+              Safety Guide · {disaster.name} ({disaster.english})
             </div>
-            <p className="alert-text">{disaster.headline}</p>
-          </div>
-          <div className="alert-severity">
-            <span style={{ color: disaster.color }}>{disaster.severity}</span>
-            <small>Severity / 100</small>
+            <p className="alert-text">{disaster.about}</p>
+            <p className="alert-first">
+              <strong>Sabse pehle:</strong> {disaster.doNow[0]}. {disaster.doNow[1]}.
+            </p>
           </div>
         </div>
-        <p className="demo-note">
-          Note: ye demo alert hai, official chetavni nahi. Asli jaankari ke
-          liye IMD/NDMA aur local administration ki ghoshna suno.
+        <p className="info-note">
+          Official chetavni (warning) IMD, NDMA aur local administration se
+          aati hai —{' '}
+          <a href="https://mausam.imd.gov.in" target="_blank" rel="noreferrer">
+            mausam.imd.gov.in
+          </a>{' '}
+          ·{' '}
+          <a href="https://ndma.gov.in" target="_blank" rel="noreferrer">
+            ndma.gov.in
+          </a>
+          . Ye app taiyaari aur sahi kadam ke liye guide hai.
         </p>
       </section>
 
@@ -343,27 +297,46 @@ export default function App() {
               <span className="disaster-icon">{d.icon}</span>
               <span className="disaster-name">{d.name}</span>
               <span className="disaster-english">{d.english}</span>
-              <span className="disaster-sev">
-                Severity {d.severity} · {d.level}
-              </span>
+              <span className="disaster-sev">{d.tagline}</span>
             </button>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="section-title">2. Risk dashboard — {disaster.name}</h2>
+        <h2 className="section-title">2. Tumhari taiyaari ka dashboard</h2>
         <div className="stats-grid">
-          <StatCard icon="👥" label="Prabhavit log (demo estimate)" value={disaster.stats.affected} />
-          <StatCard icon="🏠" label="Shelter khule hain" value={disaster.stats.sheltersOpen} />
-          <StatCard icon="🛟" label="Rescue team tainaat" value={disaster.stats.rescueTeams} />
-          <StatCard icon="🌧️" label="Baarish (mm, demo)" value={disaster.stats.rainfallMm} />
+          <div className="stat-card">
+            <div className="stat-icon">🛡️</div>
+            <div className="stat-value">{preparedness}%</div>
+            <div className="stat-label">Kul taiyaari (checklist + kit)</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">✅</div>
+            <div className="stat-value">
+              {doneCount}/{disaster.checklist.length}
+            </div>
+            <div className="stat-label">{disaster.name} checklist ho gayi</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">🎒</div>
+            <div className="stat-value">
+              {kitDone.length}/{KIT_ITEMS.length}
+            </div>
+            <div className="stat-label">Emergency kit taiyaar ({kitPct}%)</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">📍</div>
+            <div className="stat-value">{nearestHelp.dist.toFixed(1)} km</div>
+            <div className="stat-label">
+              Sabse paas madad: {nearestHelp.name} ({location.label} se, andaz)
+            </div>
+          </div>
         </div>
-        <div className="card gauges-card">
-          {disaster.gauges.map((g) => (
-            <Gauge key={g.label} label={g.label} value={g.value} color={disaster.color} />
-          ))}
-        </div>
+        <p className="info-note dashboard-note">
+          Ye number tumhari apni checklist, kit aur location se bante hain —
+          neeche tick karte jao, dashboard khud badlega.
+        </p>
 
         <div className="two-col">
           <div className="card">
@@ -541,6 +514,7 @@ export default function App() {
                   <div className="help-name">
                     {h.name}
                     {i === 0 && <span className="nearest-badge">Sabse paas</span>}
+                    {h.guidance && <span className="guidance-badge">Guidance</span>}
                   </div>
                   <div className="help-area">
                     {h.area} · {h.note}
@@ -550,12 +524,26 @@ export default function App() {
                 <a className="btn-call" href={`tel:${h.phone}`}>
                   📞 {h.phone}
                 </a>
+                <a
+                  className="btn-maps"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    h.guidance ? `${h.name} near ${location.label}` : `${h.name} ${h.area}`,
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  🗺️ Maps
+                </a>
               </div>
             ))}
           </div>
-          <p className="demo-note">
-            Directory demo/sample data hai (Greater Noida / Delhi NCR). Asli
-            emergency me hamesha 112 par call karo.
+          <p className="info-note">
+            Hospital aur police station asli jagah hain (Greater Noida / Delhi
+            NCR), number asli emergency number hain. Shelter/fire wali
+            entries guidance hain — relief camp kahan lagega ye us samay ke
+            administration par hai, 1078 par confirm karo. Doori{' '}
+            {location.label} se andaz (approximate) hai; Maps button se jagah
+            khud check kar sakte ho.
           </p>
         </div>
       </section>
@@ -670,7 +658,7 @@ export default function App() {
               Bhejo ➤
             </button>
           </form>
-          <p className="demo-note">
+          <p className="info-note">
             AI busy ho ya net na ho to built-in offline guide jawab deta hai.
             Jaan ka khatra ho to pehle 112, phir chat.
           </p>
@@ -689,8 +677,8 @@ export default function App() {
           </a>
         </p>
         <p className="footer-note">
-          Ye ek student project/demo hai — official alert system nahi. Asli
-          chetavni ke liye{' '}
+          Ye safety guide hai, official alert system nahi. Asli chetavni ke
+          liye{' '}
           <a href="https://ndma.gov.in" target="_blank" rel="noreferrer">
             NDMA
           </a>{' '}
