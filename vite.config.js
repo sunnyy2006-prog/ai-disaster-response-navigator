@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Vite configuration for AI Disaster Response Navigator
+// Vite configuration for Suraksha Navigator — Disaster Response
 export default defineConfig({
   plugins: [react()],
 });

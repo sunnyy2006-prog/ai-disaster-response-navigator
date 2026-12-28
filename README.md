@@ -1,6 +1,18 @@
-# AI Disaster Response Navigator 🚨
+# Suraksha Navigator — Disaster Response 🛡️
 
 **Mushkil ghadi me sahi raasta** — a Hinglish-first disaster guidance web app for Indian users. Baadh (flood), bhukamp (earthquake), aag (fire), cyclone aur heatwave ke liye safety checklists, taiyaari dashboard, paas ki madad (nearby help), first-aid guides, emergency kit builder aur ek AI assistant — sab ek hi jagah, dark emergency theme me.
+
+**Naam kyun:** *Suraksha* (safety) har Indian user ko turant samajh aata hai, aur
+*Navigator — Disaster Response* English me saaf batata hai ki app kya karta hai —
+resume/interview me bolne ke liye bhi professional hai, aur purane
+"Navigator" naam se continuity bhi rehti hai.
+
+**UI (v2):** premium dark glassmorphism theme — ambient aurora background,
+sticky glass topbar, hero me taiyaari ring + 112 SOS panel, cards par subtle
+3D tilt/cursor glow, scroll-reveal animations, phone par neeche sticky
+112 / Nearby Help / AI bar. `prefers-reduced-motion` respect hota hai.
+Saari functionality v1 wali hi hai; checklist/kit progress purane
+`localStorage` keys se hi chalta hai, matlab purane user ka data nahi udta.
 
 Built by **Sudhanshu Tomar** · [GitHub](https://github.com/sunnyy2006-prog) · [Portfolio](https://www.sudhanshu.engineer)
 
@@ -52,16 +64,39 @@ Production build check karne ke liye:
 npm run build
 ```
 
-## Vercel deploy
+## Vercel deploy / redeploy
 
-1. Is repo ko GitHub par push karo
-2. [vercel.com/new](https://vercel.com/new) par repo **Import** karo
-3. Deploy se pehle **Environment Variables** me ye add karo:
-   - Key: `GEMINI_API_KEY`
-   - Value: apni Gemini API key ([aistudio.google.com/apikey](https://aistudio.google.com/apikey) se free milti hai) — key sirf Vercel ke box me paste karo, chat/code me kabhi mat dalo
-4. **Deploy** dabao. Production link khulne par AI chat live ho jayega
+Live project pehle se hai: https://ai-disaster-response-navigator.vercel.app
+(Naya naam sirf app ke andar hai — URL wahi rahega, badalne ki zaroorat nahi.)
 
-Agar key add karna bhool gaye ya baad me add ki, to ek **Redeploy** karna padega taaki nayi key live ho. Key ke bina bhi app chalta hai — chat offline guide se jawab deta hai.
+**Redeploy (existing project):**
+
+1. Badli hui files apne GitHub repo me push karo (ya Vercel dashboard me
+   project khol kar **Deployments → ⋯ → Redeploy** tabhi kaam karega jab
+   naya code pehle GitHub par push ho chuka ho)
+2. Vercel khud naya production deploy bana dega — Deployments tab me
+   "Ready" hone ka wait karo
+3. Live link khol kar hard-refresh karo (Ctrl/Cmd + Shift + R)
+
+**Gemini key (403 wala issue):** purani key 403 de rahi thi, isliye chat
+offline guide mode me chal raha tha — app phir bhi poora kaam karta hai.
+Live AI ke liye:
+
+1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) se ek
+   **working** Gemini API key lo (jo key kisi dusre project me chal rahi
+   hai, wahi bhi chalegi)
+2. Vercel project → **Settings → Environment Variables** →
+   `GEMINI_API_KEY` ki value nayi key se badlo (Production tick rakho).
+   Key sirf Vercel ke box me paste karo — chat/code/GitHub me kabhi nahi
+3. **Deployments → ⋯ → Redeploy** karo (env change bina redeploy ke live
+   nahi hota)
+4. Live site par AI chat me ek sawal poochho — upar "AI online" dikhe to
+   key chal gayi; "Offline guide mode" dikhe to key ab bhi galat/blocked
+   hai, par jawab offline guide se milta rahega
+
+**Pehli baar naya project banana ho to:** [vercel.com/new](https://vercel.com/new)
+par repo **Import** karo, deploy se pehle `GEMINI_API_KEY` env variable add
+karo, phir **Deploy** dabao.
 
 ## Honest limitations
 
