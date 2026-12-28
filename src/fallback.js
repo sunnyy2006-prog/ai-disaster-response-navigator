@@ -96,7 +96,7 @@ const RULES = [
   {
     keys: ['hello', 'hi', 'namaste', 'hey', 'kaun ho'],
     reply:
-      'Namaste bhai! Main Disaster Navigator ka AI assistant hu. Baadh, bhukamp, aag, cyclone, heatwave — kisi bhi aapda me kya karna hai, first-aid, emergency number ya paas ki madad, jo poochhna hai poochho. Asli emergency ho to sabse pehle 112 par call karo.',
+      'Namaste bhai! Main Suraksha Navigator ka AI assistant hu. Baadh, bhukamp, aag, cyclone, heatwave — kisi bhi aapda me kya karna hai, first-aid, emergency number ya paas ki madad, jo poochhna hai poochho. Asli emergency ho to sabse pehle 112 par call karo.',
   },
 ];
 
